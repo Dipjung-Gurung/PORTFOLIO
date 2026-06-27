@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+/* Reset default styles */
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: "Space Grotesk", sans-serif;
+  background-color: #0a0a0a; 
+  color: #ffffff;
+}
+
+/* Tailwind custom utilities */
+@layer utilities {
+  @keyframes loading {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(250%); }
+  }
+  .animate-loading-bar {
+    animation: loading 0.8s ease infinite;
+  }
+
+  @keyframes blink {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+  .animate-blink {
+    animation: blink 0.8s step-end infinite;
+  }
+}
+
+/* Reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Navbar fixes */
+nav {
+  width: 100%;
+}
+
+nav .flex {
+  max-width: 100%;
+  margin: 0 auto; /* keeps content centered if needed */
+  padding-left: 1rem; /* small padding for links */
+  padding-right: 1rem;
+}
